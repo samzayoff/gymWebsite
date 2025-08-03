@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Fitness Forge - Climbing and Yoga</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Base Styles */
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            background-color: #f8f9fa;
+        }
+
+        .anton-regular {
+            font-family: 'Anton', sans-serif;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        /* Header & Navigation */
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #gym-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(70%);
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            z-index: 1000;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-img {
+            width: 70px;
+            height: auto;
+        }
+
+        .logo-text h2 {
+            font-family: 'Albertus', serif;
+            color: antiquewhite;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .logo-text p {
+            font-family: 'Albertus', serif;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: antiquewhite;
+            margin: 0;
+            line-height: 1;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: antiquewhite;
+            font-family: system-ui, sans-serif;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: rgb(216, 216, 216);
+            filter: drop-shadow(0 0 6px white);
+        }
+
+        .menu-toggle {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 90%;
+            color: white;
+            z-index: 10;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-family: 'Courier New', monospace;
+            font-weight: bolder;
+            filter: drop-shadow(0 0 6px red);
+            transition: all 0.3s ease;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-title:hover {
+            letter-spacing: 4px;
+            filter: drop-shadow(0 0 10px cyan);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: rgb(124, 126, 136);
+            font-family: 'Courier New', monospace;
+            font-weight: bolder;
+            filter: drop-shadow(0 0 3px red);
+            line-height: 1.3;
+        }
+
+        .cta-button {
+            margin-top: 2rem;
+            padding: 0.8rem 2.5rem;
+            border: 3px solid white;
+            border-radius: 30px;
+            background: none;
+            color: aquamarine;
+            font-family: 'Courier New', monospace;
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: black;
+            color: white;
+            border: 3px solid red;
+            filter: drop-shadow(0 0 6px white);
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 4rem 2rem;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            font-family: 'Anton', sans-serif;
+        }
+
+        .section-text {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            line-height: 1.6;
+            font-family: system-ui, sans-serif;
+        }
+
+        .dark-section {
+            background-color: black;
+            color: white;
+        }
+
+        .dark-section:hover {
+            box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Image Gallery */
+        .image-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin: 4rem 0;
+        }
+
+        .gallery-image {
+            width: 100%;
+            max-width: 400px;
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-image:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Facilities */
+        .facilities-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .facilities-column {
+            flex: 1;
+            min-width: 250px;
+            max-width: 400px;
+        }
+
+        .facilities-list ul {
+            list-style: none;
+        }
+
+        .facilities-list li {
+            margin-bottom: 0.8rem;
+            font-size: clamp(1rem, 1.3vw, 1.2rem);
+            font-family: system-ui, sans-serif;
+        }
+
+        /* Form Section */
+        .form-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 2rem auto;
+            padding: 2rem;
+            border-radius: 10px;
+            background-color: #f8f8f8;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            font-family: system-ui, sans-serif;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: system-ui, sans-serif;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #45a049;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 4rem 0;
+        }
+
+        .testimonial-card {
+            width: 100%;
+            max-width: 300px;
+            padding: 2rem;
+            background-color: #a7a7a7;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .testimonial-text {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            margin-bottom: 1rem;
+            font-family: 'Anton', sans-serif;
+        }
+
+        .testimonial-author {
+            font-size: 1rem;
+            font-weight: bold;
+            font-family: system-ui, sans-serif;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .footer-column p {
+            font-size: clamp(0.9rem, 1.2vw, 1rem);
+            color: #ccc;
+            margin-bottom: 0.8rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #4CAF50;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        /* Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .animate-on-scroll.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: rgba(0, 0, 0, 0.9);
+                flex-direction: column;
+                align-items: center;
+                padding: 1rem 0;
+                clip-path: circle(0px at 90% -10%);
+                transition: all 0.5s ease-out;
+            }
+
+            .nav-links.active {
+                clip-path: circle(1000px at 90% -10%);
+            }
+
+            .nav-links li {
+                margin: 1rem 0;
+            }
+
+            .hero-content {
+                top: 45%;
+            }
+
+            .cta-button {
+                margin: 2rem auto 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .logo-img {
+                width: 50px;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section {
+                padding: 2rem 1rem;
+            }
+
+            .form-container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Video Background -->
+    <div class="video-container">
+        <video autoplay muted loop id="gym-video" src="./gallery/Cinematic Fitness Video (Featuring DVTraining).mkv"></video>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="./gallery/1.png" alt="logo" class="logo-img">
+            <div class="logo-text">
+                <h2>SAMZAY</h2>
+                <p>CLIMBING<br>&YOGA</p>
+            </div>
+        </div>
+        
+        <div class="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="#">First visit</a></li>
+            <li><a href="#">Climbing</a></li>
+            <li><a href="#">Yoga</a></li>
+            <li><a href="#">Training</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Content -->
+    <div class="hero-content">
+        <h1 class="hero-title">The Fitness Forge</h1>
+        <h2 class="hero-subtitle">Climbing and Yoga</h2>
+        <a href="#"><button class="cta-button">LOGIN</button></a>
+    </div>
+
+    <!-- Paperwork Section -->
+    <section class="section animate-on-scroll">
+        <div class="container">
+            <h1 class="section-title">You are done with paperwork!</h1>
+            <p class="section-text">Congratulations! You have successfully completed the paperwork.</p>
+            <p class="section-text">We are excited to welcome you!</p>
+            <p class="section-text">You can now proceed to the next stage. Access your account, schedule your appointment.</p>
+        </div>
+    </section>
+
+    <!-- Welcome Section -->
+    <section class="section dark-section animate-on-scroll">
+        <div class="container">
+            <h1 class="section-title">Welcome to <br>The Fitness Forge - Climbing and Yoga</h1>
+            <p class="section-text">The Fitness Forge Climbing & Yoga lifestyle combines modern ingenuity with genuine connection and a love for adventure sports. Our modern and architecturally advanced facility, with state-of-the-art bouldering terrain, designated yoga space, and luxury amenities — provides an inspiring, supportive, and inviting environment for people to connect to others and to their own bodies through climbing and yoga practice.</p>
+        </div>
+    </section>
+
+    <!-- Image Gallery -->
+    <div class="image-gallery animate-on-scroll">
+        <div class="gallery-image" style="background-image: url('./gallery/pexels-cesar-galeao-1673528-3289711.jpg');"></div>
+        <div class="gallery-image" style="background-image: url('./gallery/pexels-anush-1431282.jpg');"></div>
+    </div>
+
+    <!-- Facilities Section -->
+    <section class="section dark-section animate-on-scroll">
+        <div class="container">
+            <h1 class="section-title">FACILITIES</h1>
+            <p class="section-text">Our facilities seek to inspire all levels of climbers and fitness enthusiasts to thrive in a modern and unique environment. We provide 2 locations with over 15,000 square feet of climbing surface and helpful staff to show you around our state of the art facilities.</p>
+            
+            <div class="facilities-list">
+                <div class="facilities-column">
+                    <ul>
+                        <li>Lounge area with free Wi-Fi</li>
+                        <li>Fitness area with Rogue Fitness Rack</li>
+                        <li>Free weights</li>
+                        <li>Campus Board</li>
+                        <li>2016 & 2024 Moonboards</li>
+                        <li>60-Degree Training Board</li>
+                        <li>Yoga Studio</li>
+                    </ul>
+                </div>
+                
+                <div class="facilities-column">
+                    <ul>
+                        <li>Fingerboards</li>
+                        <li>Gymnastic Rings</li>
+                        <li>Air Conditioned/Climate Controlled</li>
+                        <li>Showers and Lockers</li>
+                        <li>Exercise Equipment</li>
+                        <li>12"x12" Adjustable Kilter Board</li>
+                        <li>20"x15" Spray Wall</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="section animate-on-scroll">
+        <div class="container">
+            <h1 class="section-title">SCHEDULE A VISIT</h1>
+            <p class="section-text">Take a free 5-10 minute tour of either of our locations to help you decide if FITNESS FORGE is the right gym for you. You'll have the opportunity to try equipment, observe classes, and get direct answers to all of your questions.</p>
+            
+            <div class="form-container">
+                <form class="form" method="post">
+                    <h2 class="section-title" style="font-size: 1.8rem;">Contact Us</h2>
+                    <div class="form-group">
+                        <label for="F-name">First Name:</label>
+                        <input type="text" id="F-name" name="F-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="L-name">Last Name:</label>
+                        <input type="text" id="L-name" name="L-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail:</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="Contact">Contact:</label>
+                        <input type="number" id="Contact" name="Contact">
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Date:</label>
+                        <input type="date" id="date" name="date">
+                    </div>
+                    <button type="submit" class="submit-btn">Submit</button>
+                </form>
+                <p style="font-size: 0.8rem; color: #666; margin-top: 1rem;">
+                    By providing your phone number, you agree to receive text messages from Grotto Climbing and Yoga. Message and data rates may apply. Message frequency varies. You can opt-out at any time by texting STOP, or HELP for any help. For more information please refer to our Terms and Conditions and Privacy Policy
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <div class="testimonials animate-on-scroll">
+        <div class="testimonial-card">
+            <p class="testimonial-text">"GROTTO IS THE MOST ENJOYABLE CLIMBING GYM I HAVE BEEN TO"</p>
+            <p class="testimonial-author">-Olivia</p>
+        </div>
+        
+        <div class="testimonial-card">
+            <p class="testimonial-text">"THIS PLACE IS A MUST IF YOU ARE LOOKING FOR A LOCAL GYM IN THE AREA"</p>
+            <p class="testimonial-author">-Tim</p>
+        </div>
+        
+        <div class="testimonial-card">
+            <p class="testimonial-text">"FIRST TIMER AND HAD A GREAT EXPERIENCE ALONG WITH MEETING GREAT STAFF"</p>
+            <p class="testimonial-author">-Rome</p>
+        </div>
+        
+        <div class="testimonial-card">
+            <p class="testimonial-text">"MADE ME FEEL AT HOME AND WELCOMED INTO THEIR CLIMBING COMMUNITY"</p>
+            <p class="testimonial-author">-Karie</p>
+        </div>
+    </div>
+
+    <!-- Locations -->
+    <section class="section animate-on-scroll">
+        <div class="container" style="text-align: center;">
+            <h1 class="section-title">OUR LOCATIONS</h1>
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center;">
+                <div>
+                    <h2 class="section-title" style="font-size: 1.5rem;">MISSION VALLEY</h2>
+                    <p class="section-text">4460 Alvarado Canyon Road<br>San Diego, CA 92120</p>
+                </div>
+                <div>
+                    <h2 class="section-title" style="font-size: 1.5rem;">MIRAMAR</h2>
+                    <p class="section-text">9282 Miramar Road<br>San Diego, CA 92126</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <div class="image-gallery animate-on-scroll">
+        <div class="gallery-image" style="background-image: url('./gallery/pexels-cesar-galeao-1673528-3253501.jpg');"></div>
+        <div class="gallery-image" style="background-image: url('./gallery/pexels-sabel-blanco-662810-1756959.jpg');"></div>
+        <div class="gallery-image" style="background-image: url('./gallery/pexels-zakaria-2827400.jpg');"></div>
+        <div class="gallery-image" style="background-image: url('./gallery/pexels-leonardho-1552106.jpg');"></div>
+        <div class="gallery-image" style="background-image: url('./gallery/pexels-brunogobofoto-2204196.jpg');"></div>
+        <div class="gallery-image" style="background-image: url('./gallery/pexels-binyaminmellish-116079.jpg');"></div>
+        <div class="gallery-image" style="background-image: url('./gallery/pexels-cottonbro-4761779.jpg');"></div>
+        <div class="gallery-image" style="background-image: url('./gallery/pexels-binyaminmellish-116077.jpg');"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="animate-on-scroll">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Quote</h3>
+                <p style="font-style: italic; color: white;">"The greatest glory in living lies not in never falling, but in rising every time we fall."</p>
+                <p style="font-weight: bold;">- Nelson Mandela</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <p><i class="fas fa-phone"></i> 0305-9999999</p>
+                <p><i class="fas fa-envelope"></i> sameer.official@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Pakistan</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2025 created by Sameer Khan. All rights reserved. Proudly created with love and a touch of magic.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Scroll animations
+        window.addEventListener('scroll', () => {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            elements.forEach(element => {
+                const rect = element.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.8) {
+                    element.classList.add('show');
+                }
+            });
+        });
+
+        // Trigger animations on load for elements already in view
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            elements.forEach(element => {
+                const rect = element.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.8) {
+                    element.classList.add('show');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
